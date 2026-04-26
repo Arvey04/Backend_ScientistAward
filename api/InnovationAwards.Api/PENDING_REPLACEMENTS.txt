@@ -1,0 +1,113 @@
+PENDING CONFIG/TOKEN REPLACEMENTS
+=================================
+
+1. PostgreSQL connection string
+-------------------------------
+File:
+api/InnovationAwards.Api/appsettings.json
+
+Replace:
+ConnectionStrings:DefaultConnection
+
+Current placeholder:
+Host=localhost;Port=5432;Database=startup_db;Username=postgres;Password=your_password;
+
+Local example:
+Host=localhost;Port=5432;Database=startup_db;Username=postgres;Password=postgres123;
+
+Production guidance:
+- Use a restricted database user, not the postgres superuser.
+- Do not commit production passwords to git.
+- Prefer environment variable:
+  ConnectionStrings__DefaultConnection
+
+
+2. JWT signing key
+------------------
+File:
+api/InnovationAwards.Api/appsettings.json
+
+Replace:
+Jwt:SigningKey
+
+Current placeholder:
+REPLACE_WITH_A_32_PLUS_CHARACTER_RANDOM_SECRET
+
+Generate a strong local key in PowerShell:
+[Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Maximum 256 }))
+
+Production guidance:
+- Use at least 32 random bytes.
+- Keep it secret. If this leaks, existing tokens can be forged.
+- Prefer environment variable:
+  Jwt__SigningKey
+
+
+3. JWT issuer and audience
+--------------------------
+File:
+api/InnovationAwards.Api/appsettings.json
+
+Replace when deploying:
+Jwt:Issuer
+Jwt:Audience
+
+Suggested production values:
+Jwt:Issuer   = https://api.your-domain.com
+Jwt:Audience = https://your-frontend-domain.com
+
+
+4. JWT expiry
+-------------
+File:
+api/InnovationAwards.Api/appsettings.json
+
+Replace if needed:
+Jwt:ExpiresMinutes
+
+Current value:
+60
+
+Recommendation:
+- Local development: 60 to 240 minutes.
+- Production access token: 15 to 60 minutes.
+- Add refresh tokens later if users need long-lived sessions.
+
+
+5. Frontend API base URL
+------------------------
+When connecting React:
+Create a frontend environment variable, for example:
+VITE_API_BASE_URL=http://localhost:5108/api
+
+Use this instead of hardcoding API URLs inside components.
+
+
+6. CORS origins
+---------------
+File:
+api/InnovationAwards.Api/Program.cs
+
+Current allowed origins:
+http://localhost:5173
+https://localhost:5173
+
+Before production, replace/add the real frontend domain.
+
+
+7. Swagger
+----------
+Local Swagger URL:
+http://localhost:5108/swagger
+
+Use the Authorize button after login:
+Bearer <token returned by /api/auth/login>
+
+
+8. Database setup
+-----------------
+Create database:
+createdb -U postgres startup_db
+
+Run schema:
+psql -U postgres -d startup_db -f src/pages/schema.sql
