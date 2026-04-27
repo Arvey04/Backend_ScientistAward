@@ -1,0 +1,158 @@
+.footer {
+  background-color: #f1f8fe;
+  color: #003061;
+  padding: 4rem 0 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand {
+  flex: 0 0 300px;
+}
+
+.logos-container {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  /* Since the logo is white but the background is light, we can use a filter or a dark background if needed. 
+     But let's try to make it visible with a slight drop shadow or by keeping the container white. */
+  filter: brightness(0) saturate(100%) invert(18%) sepia(91%) saturate(1450%) hue-rotate(193deg) brightness(91%) contrast(102%);
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 40px;
+  background-color: #003061;
+  opacity: 0.3;
+}
+
+.bharat-logo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.bharat-icon {
+  font-size: 1.8rem;
+}
+
+.bharat-text {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.org-text {
+  font-size: 0.85rem;
+  color: #666;
+  max-width: 200px;
+}
+
+.footer-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.footer-col {
+  padding: 0 2rem;
+}
+
+.divider-left {
+  border-left: 1px dashed rgba(0, 48, 97, 0.3);
+}
+
+.contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.contact-item .icon {
+  color: #003061;
+  opacity: 0.8;
+}
+
+.address-col h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #003061;
+}
+
+.address-col p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.footer-copyright {
+  border-top: 1px solid rgba(0, 48, 97, 0.1);
+  padding-top: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+@media (max-width: 1024px) {
+  .footer-main {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-brand {
+    flex: 1;
+    margin-bottom: 2rem;
+  }
+
+  .logos-container {
+    justify-content: center;
+  }
+
+  .org-text {
+    max-width: 100%;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 2rem;
+  }
+
+  .footer-col {
+    padding: 2rem 0 0;
+    border-left: none;
+    border-top: 1px dashed rgba(0, 48, 97, 0.3);
+  }
+
+  .divider-left {
+    border-left: none;
+  }
+
+  .contact-col {
+    align-items: center;
+  }
+}

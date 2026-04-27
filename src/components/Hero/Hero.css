@@ -1,0 +1,153 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+  background: linear-gradient(135deg, rgba(225, 245, 254, 0.85) 0%, rgba(179, 229, 252, 0.6) 40%, rgba(255, 255, 255, 0.3) 100%), url('../../assets/innovation-header.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.hero-bg-accent {
+  position: absolute;
+  top: 10%;
+  right: -5%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(0, 118, 190, 0.1) 0%, transparent 70%);
+  filter: blur(80px);
+  z-index: 0;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #00838F;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  line-height: 1.2;
+}
+
+.hero-title-bold {
+  display: block;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-top: 0.25rem;
+}
+
+.hero-btn {
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-deadline {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.deadline-line {
+  display: inline-block;
+  width: 60px;
+  height: 2px;
+  background: var(--text-secondary);
+  opacity: 0.4;
+}
+
+.countdown-wrapper {
+  margin-top: 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: transparent;
+  padding: 0;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid #0097A7;
+  border-radius: 20px;
+  padding: 1.5rem 2.5rem;
+  min-width: 120px;
+}
+
+.count {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #0097A7;
+  line-height: 1;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+  margin-top: 0.5rem;
+}
+
+.countdown-divider {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #0097A7;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-title-bold {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-title-bold {
+    font-size: 2.5rem;
+  }
+  .countdown {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .countdown-item {
+    padding: 1rem 1.5rem;
+    min-width: 90px;
+  }
+  .count {
+    font-size: 2rem;
+  }
+  .countdown-divider {
+    font-size: 1.5rem;
+    display: none;
+  }
+}
