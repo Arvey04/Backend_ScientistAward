@@ -1,0 +1,98 @@
+.jury-section {
+  padding: 8rem 0;
+  background: url('../../assets/jury-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  text-align: center;
+  position: relative;
+}
+
+.jury-subtitle {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+}
+
+.jury-subtitle::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.validator-section {
+  margin-bottom: 6rem;
+}
+
+.validator-card {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.jury-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.jury-card {
+  flex: 1;
+  min-width: 300px;
+  max-width: 350px;
+  background: var(--white);
+  padding: 2.5rem 1.5rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--accent);
+  transition: var(--transition);
+}
+
+.jury-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary-light);
+  box-shadow: 0 20px 40px rgba(0, 118, 190, 0.1);
+}
+
+.jury-image {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--accent);
+}
+
+.jury-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jury-info h4 {
+  font-size: 1.3rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.8rem;
+}
+
+.jury-info p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .jury-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}
